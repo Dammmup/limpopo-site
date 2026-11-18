@@ -1,0 +1,11 @@
+/node_modules/
+/.idea/
+build
+.env
+codex-frontend.log
+codex-frontend.err.log
+aa
+dist
+
+.vercel
+.env*
