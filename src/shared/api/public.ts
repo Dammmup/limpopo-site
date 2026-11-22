@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react';
 
 /**
- * Клиент публичного API бэкенда (detsad_b).
- * Данные «Лимпопо» лежат во второй базе (MONGO_URI_2) и отдаются на
- * /limpopo/public/*, поэтому базовый адрес заканчивается на /limpopo.
+ * Клиент публичного API бэкенда (detsad_b → /public/*).
+ * В продакшене — экземпляр бэкенда «Лимпопо» на Vercel (limpopo-ten),
+ * он работает с базой «Лимпопо». В dev — прокси vite на локальный detsad_b,
+ * где те же данные отдаются на /limpopo/public/* из MONGO_URI_2.
  * Там только безопасные данные: без зарплат, мед. паспортов и документов.
  */
 const API_URL = (
-  import.meta.env.VITE_API_URL || (import.meta.env.DEV ? '/limpopo' : 'https://aldamiram.duckdns.org/limpopo')
+  import.meta.env.VITE_API_URL || (import.meta.env.DEV ? '/limpopo' : 'https://limpopo-ten.vercel.app')
 ).replace(/\/$/, '');
 
 export type MealType = 'breakfast' | 'lunch' | 'snack' | 'dinner';
