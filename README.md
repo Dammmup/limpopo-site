@@ -38,7 +38,7 @@ npm run build    # сборка в build/
 Всё в `src/content/site.ts`:
 
 - **новости** (`news`) — сейчас примеры;
-- **фотогалерея** (`gallery`) — положите фото в `public/gallery/` и укажите `src: '/gallery/имя.jpg'`;
+- **фотогалерея** (`gallery`) — загрузите фото в Supabase Storage (бакет `site-media`, см. `MEDIA_URL` в `site.ts`) и добавьте запись в список. Фото и видео, где видны лица детей, не публикуйте;
 - **документы** (`documentSections`) — PDF в `public/docs/` и `file: '/docs/ustav.pdf'`;
 - приветствие руководителя, часы приёма, история, режим дня и расписание — проверьте под свой сад.
 
